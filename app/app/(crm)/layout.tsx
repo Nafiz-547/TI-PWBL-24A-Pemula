@@ -1,0 +1,88 @@
+'use client';
+
+import React, { useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+
+export default function CrmLayout({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const [activeRole, setActiveRole] = useState<'ADMIN' | 'MENTOR'>('ADMIN');
+
+  const menus = [
+    { name: 'Ringkasan Dashboard', href: '/dashboard', roles: ['ADMIN', 'MENTOR'] },
+    { name: 'Manajemen Anggota', href: '/users', roles: ['ADMIN'] },
+    { name: 'Manajemen Divisi', href: '/divisions', roles: ['ADMIN'] },
+    { name: 'Materi & Tugas', href: '/materials', roles: ['ADMIN', 'MENTOR'] },
+    { name: 'Review Tugas Peserta', href: '/submissions', roles: ['ADMIN', 'MENTOR'] },
+  ];
+
+  const visibleMenus = menus.filter((menu) => menu.roles.includes(activeRole));
+
+  return (
+    <div className="min-h-screen flex bg-slate-50 text-slate-900">
+      {/* Sidebar */}
+      <aside className="w-64 bg-slate-900 text-white flex flex-col justify-between p-5">
+        <div>
+          <div className="mb-8">
+            <h1 className="text-xl font-bold tracking-tight">DevCom Portal</h1>
+            <p className="text-xs text-slate-400 mt-1">CRM & Mentor Management</p>
+          </div>
+
+          <nav className="space-y-1.5">
+            {visibleMenus.map((item) => {
+              const isActive = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`block px-3.5 py-2.5 rounded-lg text-sm font-medium transition ${
+                    isActive
+                      ? 'bg-blue-600 text-white'
+                      : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                  }`}
+                >
+                  {item.name}
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+
+        {/* Simulasi Switch Role (Sementara untuk Testing UI) */}
+        <div className="pt-4 border-t border-slate-800">
+          <p className="text-xs text-slate-400 mb-2">Simulasi Tampilan Role:</p>
+          <div className="grid grid-cols-2 gap-1.5 bg-slate-800 p-1 rounded-lg">
+            <button
+              onClick={() => setActiveRole('ADMIN')}
+              className={`text-xs py-1.5 rounded font-medium ${
+                activeRole === 'ADMIN' ? 'bg-blue-600 text-white' : 'text-slate-400'
+              }`}
+            >
+              Admin
+            </button>
+            <button
+              onClick={() => setActiveRole('MENTOR')}
+              className={`text-xs py-1.5 rounded font-medium ${
+                activeRole === 'MENTOR' ? 'bg-emerald-600 text-white' : 'text-slate-400'
+              }`}
+            >
+              Mentor
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      {/* Konten Utama */}
+      <div className="flex-1 flex flex-col">
+        <header className="h-16 bg-white border-b border-slate-200 px-8 flex items-center justify-between">
+          <span className="text-sm font-medium text-slate-600">
+            Mode Akses: <strong className="text-slate-900">{activeRole}</strong>
+          </span>
+          <div className="text-sm text-slate-500">Halo, Pengurus DevCom</div>
+        </header>
+
+        <main className="p-8 flex-1">{children}</main>
+      </div>
+    </div>
+  );
+}
