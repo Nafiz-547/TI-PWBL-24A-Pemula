@@ -104,7 +104,7 @@ model Submission {
   assignmentId  String
   userId        String
   assignment    Assignment       @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
-  // user          User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user          User             @relation(fields: [userId], references: [id], onDelete: Cascade)
   submissionUrl String
   status        SubmissionStatus @default(PENDING)
   feedback      String?
