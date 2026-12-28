@@ -32,3 +32,56 @@ async function main() {
         'Mempelajari riset pengguna, wireframe, design system, dan prototyping di Figma.',
     },
   });
+
+  // 2. Seed Akun (Password dev: Password123!)
+  const hashedPassword = await bcrypt.hash('Password123!', 10);
+
+  await prisma.user.upsert({
+    where: { email: 'admin@devcom.local' },
+    update: {},
+    create: {
+      name: 'Admin DevCom',
+      username: 'admin_devcom',
+      email: 'admin@devcom.local',
+      password: hashedPassword,
+      role: Role.ADMIN,
+    },
+  });
+
+  await prisma.user.upsert({
+    where: { email: 'mentor.web@devcom.local' },
+    update: { managedDivisionId: webDev.id },
+    create: {
+      name: 'Mentor Web Dev',
+      username: 'mentor_web',
+      email: 'mentor.web@devcom.local',
+      password: hashedPassword,
+      role: Role.MENTOR,
+      managedDivisionId: webDev.id,
+    },
+  });
+
+  await prisma.user.upsert({
+    where: { email: 'mentor.uiux@devcom.local' },
+    update: { managedDivisionId: uiux.id },
+    create: {
+      name: 'Mentor UI/UX',
+      username: 'mentor_uiux',
+      email: 'mentor.uiux@devcom.local',
+      password: hashedPassword,
+      role: Role.MENTOR,
+      managedDivisionId: uiux.id,
+    },
+  });
+
+  await prisma.user.upsert({
+    where: { email: 'member@devcom.local' },
+    update: {},
+    create: {
+      name: 'Member DevCom',
+      username: 'member_devcom',
+      email: 'member@devcom.local',
+      password: hashedPassword,
+      role: Role.MEMBER,
+    },
+  });
