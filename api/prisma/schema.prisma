@@ -86,3 +86,16 @@ model Progress {
 
   @@unique([userId, materialId])
 }
+
+model Assignment {
+  id           String       @id @default(uuid())
+  materialId   String       @unique
+  material     Material     @relation(fields: [materialId], references: [id], onDelete: Cascade)
+  title        String
+  instructions String
+  dueDate      DateTime?
+  // submissions  Submission[]
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+}
+
