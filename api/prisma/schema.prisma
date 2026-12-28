@@ -99,3 +99,18 @@ model Assignment {
   updatedAt    DateTime     @updatedAt
 }
 
+model Submission {
+  id            String           @id @default(uuid())
+  assignmentId  String
+  userId        String
+  // assignment    Assignment       @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  // user          User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  submissionUrl String
+  status        SubmissionStatus @default(PENDING)
+  feedback      String?
+  submittedAt   DateTime         @default(now())
+  reviewedAt    DateTime?
+  updatedAt     DateTime         @updatedAt
+
+  @@unique([assignmentId, userId])
+}
