@@ -25,12 +25,18 @@ enum SubmissionStatus {
 }
 
 model User {
-  id        String    @id @default(uuid())
-  name      String
-  username  String    @unique
-  email     String    @unique
-  password  String?
-  role      Role      @default(MEMBER)
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
+  id                String       @id @default(uuid())
+  name              String
+  username          String       @unique
+  email             String       @unique
+  password          String?
+  googleId          String?      @unique
+  avatarUrl         String?
+  role              Role         @default(MEMBER)
+  managedDivisionId String?
+  // managedDivision   Division?    @relation("DivisionMentors", fields: [managedDivisionId], references: [id], onDelete: SetNull)
+  // progresses        Progress[]
+  // submissions       Submission[]
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
 }
