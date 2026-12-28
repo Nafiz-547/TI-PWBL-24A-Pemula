@@ -34,7 +34,7 @@ model User {
   avatarUrl         String?
   role              Role         @default(MEMBER)
   managedDivisionId String?
-  // managedDivision   Division?    @relation("DivisionMentors", fields: [managedDivisionId], references: [id], onDelete: SetNull)
+  managedDivision   Division?    @relation("DivisionMentors", fields: [managedDivisionId], references: [id], onDelete: SetNull)
   // progresses        Progress[]
   // submissions       Submission[]
   createdAt         DateTime     @default(now())
@@ -78,7 +78,7 @@ model Progress {
   id          String    @id @default(uuid())
   userId      String
   materialId  String
-  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   material    Material  @relation(fields: [materialId], references: [id], onDelete: Cascade)
   isCompleted Boolean   @default(false)
   completedAt DateTime?
