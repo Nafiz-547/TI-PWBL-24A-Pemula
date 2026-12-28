@@ -94,7 +94,7 @@ model Assignment {
   title        String
   instructions String
   dueDate      DateTime?
-  // submissions  Submission[]
+  submissions  Submission[]
   createdAt    DateTime     @default(now())
   updatedAt    DateTime     @updatedAt
 }
@@ -103,7 +103,7 @@ model Submission {
   id            String           @id @default(uuid())
   assignmentId  String
   userId        String
-  // assignment    Assignment       @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  assignment    Assignment       @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
   // user          User             @relation(fields: [userId], references: [id], onDelete: Cascade)
   submissionUrl String
   status        SubmissionStatus @default(PENDING)
