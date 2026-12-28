@@ -132,3 +132,28 @@ async function main() {
       order: 1,
     },
   });
+
+  // 4. Seed Tugas Awal (terhubung ke Materi 1 Web Dev)
+  await prisma.assignment.upsert({
+    where: { materialId: webMaterial1.id },
+    update: {},
+    create: {
+      materialId: webMaterial1.id,
+      title: 'Membuat Endpoint CRUD Users',
+      instructions:
+        'Buat modul Users di NestJS dengan endpoint POST, GET, PATCH, dan DELETE, lalu kumpulkan tautan repositori GitHub kamu.',
+      dueDate: new Date('2027-01-15T16:59:59.000Z'),
+    },
+  });
+
+  console.log('Seed data DevCom berhasil dijalankan.');
+}
+
+main()
+  .catch((e) => {
+    console.error(e);
+    process.exit(1);
+  })
+  .finally(async () => {
+    await prisma.$disconnect();
+  });
