@@ -73,3 +73,16 @@ model Material {
   @@unique([divisionId, slug])
   @@index([divisionId, order])
 }
+
+model Progress {
+  id          String    @id @default(uuid())
+  userId      String
+  materialId  String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  material    Material  @relation(fields: [materialId], references: [id], onDelete: Cascade)
+  isCompleted Boolean   @default(false)
+  completedAt DateTime?
+  updatedAt   DateTime  @updatedAt
+
+  @@unique([userId, materialId])
+}
