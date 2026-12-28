@@ -85,3 +85,50 @@ async function main() {
       role: Role.MEMBER,
     },
   });
+
+  // 3. Seed Materi Awal
+  const webMaterial1 = await prisma.material.upsert({
+    where: {
+      divisionId_slug: {
+        divisionId: webDev.id,
+        slug: 'pengenalan-nestjs-rest-api',
+      },
+    },
+    update: {},
+    create: {
+      divisionId: webDev.id,
+      title: 'Pengenalan NestJS & REST API',
+      slug: 'pengenalan-nestjs-rest-api',
+      content:
+        '## Pengenalan\nMembahas arsitektur Module, Controller, dan Service pada NestJS.\n\n## Global Prefix\nGunakan prefix /api agar endpoint konsisten.',
+      tableOfContents: [
+        { id: 'pengenalan', label: 'Pengenalan' },
+        { id: 'global-prefix', label: 'Global Prefix' },
+      ],
+      videoUrl: 'https://www.youtube.com/watch?v=example-nestjs',
+      slideUrl: 'https://docs.google.com/presentation/d/example-nestjs',
+      order: 1,
+    },
+  });
+
+  await prisma.material.upsert({
+    where: {
+      divisionId_slug: {
+        divisionId: uiux.id,
+        slug: 'dasar-auto-layout-figma',
+      },
+    },
+    update: {},
+    create: {
+      divisionId: uiux.id,
+      title: 'Dasar Auto Layout di Figma',
+      slug: 'dasar-auto-layout-figma',
+      content:
+        '## Konsep Auto Layout\nMengatur jarak, padding, dan perilaku responsif komponen UI.',
+      tableOfContents: [
+        { id: 'konsep-auto-layout', label: 'Konsep Auto Layout' },
+      ],
+      slideUrl: 'https://www.figma.com/file/example-auto-layout',
+      order: 1,
+    },
+  });
