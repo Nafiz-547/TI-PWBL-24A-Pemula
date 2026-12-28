@@ -18,6 +18,12 @@ enum Role {
   ADMIN
 }
 
+enum SubmissionStatus {
+  PENDING
+  APPROVED
+  REVISION
+}
+
 model User {
   id        String    @id @default(uuid())
   name      String
