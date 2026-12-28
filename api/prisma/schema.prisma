@@ -48,7 +48,7 @@ model Division {
   description  String
   thumbnailUrl String?
   mentors      User[]     @relation("DivisionMentors")
-  // materials    Material[]
+  materials    Material[]
   createdAt    DateTime   @default(now())
   updatedAt    DateTime   @updatedAt
 }
