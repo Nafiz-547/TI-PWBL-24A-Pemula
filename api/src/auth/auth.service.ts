@@ -26,7 +26,7 @@ const safeUserSelect = {
 
 @Injectable()
 export class AuthService {
-    private readonly googleClient: new OAuth2Client();
+    private readonly googleClient = new OAuth2Client();
 
     constructor(
         private readonly prisma: PrismaService,
@@ -65,5 +65,8 @@ export class AuthService {
             }
             throw error;
         }
+    }
+    async login(dto: LoginDto) {
+        
     }
 }
