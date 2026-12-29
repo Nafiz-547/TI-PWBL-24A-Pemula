@@ -56,6 +56,14 @@ export class AuthService {
                 message: 'Registrasi berhasil',
                 data: {accessToken, user},
             };
+        } catch (error) {
+            if (
+                error instanceof Prisma.PrismaClientKnownRequestError &&
+                error.code === 'P2002' 
+            ) {
+                throw new ConflictException('Email atau username sudah digunakan');
+            }
+            throw error;
         }
     }
 }
