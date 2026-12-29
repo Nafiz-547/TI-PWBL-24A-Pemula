@@ -12,5 +12,17 @@ import { GoogleLoginDto } from './dto/google-login.dto';
 import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
 
+const safeUserSelect = {
+  id: true,
+  name: true,
+  username: true,
+  email: true,
+  avatarUrl: true,
+  role: true,
+  managedDivisionId: true,
+  createdAt: true,
+  updatedAt: true,
+} satisfies Prisma.UserSelect;
+
 @Injectable()
 export class AuthService {}
