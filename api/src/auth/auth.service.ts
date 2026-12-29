@@ -38,5 +38,18 @@ export class AuthService {
         const email = dto.email.trim().toLowerCase();
         const username = dto.username.trim().toLowerCase();
         const hashedPassword = await bcrypt.hash(dto.password, 10);
+
+        try {
+            const user = await this.prisma.user.create({
+                data: {
+                    name: dto.name.trim(),
+                    username,
+                    email,
+                    password: hashedPassword,
+                    role: Role.MEMBER,
+                },
+                select: safeUserSelect,
+            });
+        }
     }
 }
