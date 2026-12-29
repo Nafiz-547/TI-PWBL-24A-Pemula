@@ -7,10 +7,6 @@ import { OAuth2Client } from 'google-auth-library';
 import { Prisma } from '../generated/prisma/client.js';
 import { Role } from '../generated/prisma/enums.js';
 import { PrismaService } from '../prisma/prisma.service';
-import { AuthenticatedUser } from './decorators/current-user.decorator';
-import { GoogleLoginDto } from './dto/google-login.dto';
-import { LoginDto } from './dto/login.dto';
-import { RegisterDto } from './dto/register.dto';
 
 @Injectable()
 export class AuthService {}
