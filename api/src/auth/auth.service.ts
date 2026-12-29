@@ -25,4 +25,12 @@ const safeUserSelect = {
 } satisfies Prisma.UserSelect;
 
 @Injectable()
-export class AuthService {}
+export class AuthService {
+    private readonly googleClient: new OAuth2Client();
+
+    constructor(
+        private readonly prisma: PrismaService,
+        private readonly jwtService: JwtService,
+        private readonly configService: ConfigService,
+    ){}
+}
