@@ -50,6 +50,12 @@ export class AuthService {
                 },
                 select: safeUserSelect,
             });
+
+            const accessToken = await this.signToken(user);
+            return {
+                message: 'Registrasi berhasil',
+                data: {accessToken, user},
+            };
         }
     }
 }
