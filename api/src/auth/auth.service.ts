@@ -33,4 +33,10 @@ export class AuthService {
         private readonly jwtService: JwtService,
         private readonly configService: ConfigService,
     ){}
+
+    async register(dto: RegisterDto) {
+        const email = dto.email.trim().toLowerCase();
+        const username = dto.username.trim().toLowerCase();
+        const hashedPassword = await bcrypt.hash(dto.password, 10);
+    }
 }
