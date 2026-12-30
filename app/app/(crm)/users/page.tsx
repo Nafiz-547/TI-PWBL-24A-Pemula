@@ -41,11 +41,12 @@ export default function UsersManagementPage() {
         </p>
       </div>
 
-        <select
-          value={roleFilter}
-          onChange={(e) => setRoleFilter(e.target.value as 'ALL' | UserRole)}
-          className="px-4 py-2 border border-slate-300 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-        >
+        {/* Notifikasi Feedback */}
+      {toastMessage && (
+        <div className="px-4 py-3 bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm font-medium rounded-lg">
+          {toastMessage}
+        </div>
+      )}
           <option value="ALL">Semua Role</option>
           <option value="MEMBER">Member</option>
           <option value="MENTOR">Mentor</option>
