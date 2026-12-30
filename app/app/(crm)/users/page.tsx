@@ -7,20 +7,15 @@ export default function UsersManagementPage() {
   const [users, setUsers] = useState<CrmUser[]>(MOCK_USERS);
   const [search, setSearch] = useState('');
   const [roleFilter, setRoleFilter] = useState<'ALL' | UserRole>('ALL');
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  const handleRoleChange = (userId: string, newRole: UserRole) => {
+  const handleRoleChange = (userId: string, userName: string, newRole: UserRole) => {
     setUsers((prev) =>
       prev.map((user) => (user.id === userId ? { ...user, role: newRole } : user))
     );
+    setToastMessage(`Role ${userName} berhasil diubah menjadi ${newRole}`);
+    setTimeout(() => setToastMessage(null), 3000);
   };
-
-  const filteredUsers = users.filter((user) => {
-    const matchesSearch =
-      user.name.toLowerCase().includes(search.toLowerCase()) ||
-      user.email.toLowerCase().includes(search.toLowerCase());
-    const matchesRole = roleFilter === 'ALL' || user.role === roleFilter;
-    return matchesSearch && matchesRole;
-  });
 
   return (
     <div className="space-y-6">
