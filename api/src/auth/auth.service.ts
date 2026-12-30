@@ -141,6 +141,22 @@ export class AuthService {
                     );
                 }
 
+                user = await this.prisma.user.update({
+                    where: { id: existingByEmail.id },
+                    data: {
+                        googleId: payload.sub,
+                        avatarUrl: existingByEmail.avatarUrl ?? payload.picture ?? null,
+                    },
+                    select: safeUserSelect,
+                });
+            } else {
+                const baseUsername = email
+                    .split('@')[0]
+                    .replace(/[^a-zA-Z0-9_]/g, '')
+                    .slice(0, 20);
+                const suffix = randomBytes(3).toString('hex');
+
+                user = await this.prisma.user.create({});
             }
         }
     }
