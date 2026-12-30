@@ -156,7 +156,17 @@ export class AuthService {
                     .slice(0, 20);
                 const suffix = randomBytes(3).toString('hex');
 
-                user = await this.prisma.user.create({});
+                user = await this.prisma.user.create({
+                    data: {
+                        name: payload.name?.trim() || baseUsername,
+                        username: `${baseUsername}_${suffix}`,
+                        email,
+                        googleId: payload.sub,
+                        avatarUrl: payload.picture ?? null,
+                        role: Role.MEMBER,
+                    },
+                    select: safeUserSelect,
+                });
             }
         }
     }
