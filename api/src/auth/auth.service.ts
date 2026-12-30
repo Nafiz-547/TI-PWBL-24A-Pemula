@@ -97,6 +97,23 @@ export class AuthService {
     }
 
     async googleLogin(dto: GoogleLoginDto) {
-        
+        const googleClientId = this.configService.get<string>('GOOGLE_CLIENT_ID');
+        if (!googleClientId || googleClientId.startsWith('ISI_NANTI')) {
+            throw new InternalServerErrorException(
+                'GOOGLE_CLIENT_ID belum dikonfigurasi di .env',
+            );
+        }
+
+        let payload;
+        try {
+            const ticket = await this.googleClient.verifyIdToken({
+                idToken: dto.idToken,
+                audience: googleClientId,
+            });
+            payload = ticket.getPayload();
+        } catch {
+            throw new UnauthorizedException('Token Google tidak valid atau kadaluwarsa');
+        }
+
     }
 }
