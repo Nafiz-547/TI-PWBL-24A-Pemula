@@ -47,12 +47,15 @@ export default function UsersManagementPage() {
           {toastMessage}
         </div>
       )}
-          <option value="ALL">Semua Role</option>
-          <option value="MEMBER">Member</option>
-          <option value="MENTOR">Mentor</option>
-          <option value="ADMIN">Admin</option>
-        </select>
-      </div>
+          {/* Filter & Pencarian */}
+      <div className="flex flex-col sm:flex-row gap-3 justify-between">
+        <input
+          type="text"
+          placeholder="Cari nama atau email anggota..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          className="px-4 py-2 border border-slate-300 rounded-lg text-sm bg-white w-full sm:w-80 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
 
       {/* Tabel Daftar Anggota */}
       <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-x-auto">
