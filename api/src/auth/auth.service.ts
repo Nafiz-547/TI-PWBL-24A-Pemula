@@ -115,5 +115,33 @@ export class AuthService {
             throw new UnauthorizedException('Token Google tidak valid atau kadaluwarsa');
         }
 
+        if (!payload?.sub || !payload.email || !payload.email_verified) {
+            throw new UnauthorizedException('Email Google belum terverifikasi');
+        }
+
+        const email = payload.email.toLowerCase();
+        const existingByGoogle = await this.prisma.user.findUnique({
+            where: { googleId: payload.sub },
+            select: safeUserSelect,
+        });
+
+        let user: AuthenticatedUser;
+
+        if (existingByGoogle) {
+            user = existingByGoogle;
+        } else {
+            const existingByEmail = await this.prisma.user.findUnique({
+                where: { email },
+            });
+            
+            if (existingByEmail) {
+                if (existingByEmail.googleId && existingByEmail.googleId !== payload.sub) {
+                    throw new UnauthorizedException(
+                        'Akun Google ini sudah terhubung dengan akun lain. Silakan gunakan akun Google yang sesuai.',
+                    );
+                }
+
+            }
+        }
     }
 }
