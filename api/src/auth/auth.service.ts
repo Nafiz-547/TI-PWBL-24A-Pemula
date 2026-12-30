@@ -176,4 +176,12 @@ export class AuthService {
             data: { accessToken, user },
         };
     }
+
+    private async signToken(user: Pick<AuthenticatedUser, 'id' | 'email' | 'role'>) {
+        return this.jwtService.signAsync({
+            sub: user.id,
+            email: user.email,
+            role: user.role,
+        });   
+    }
 }
