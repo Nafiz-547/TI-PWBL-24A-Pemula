@@ -169,5 +169,11 @@ export class AuthService {
                 });
             }
         }
+
+        const accessToken = await this.signToken(user);
+        return {
+            message: 'Login Google Berhasil'
+            data: { accessToken, user },
+        };
     }
 }
