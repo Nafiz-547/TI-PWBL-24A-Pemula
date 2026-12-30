@@ -17,14 +17,18 @@ export default function UsersManagementPage() {
     setTimeout(() => setToastMessage(null), 3000);
   };
 
-  return (
-    <div className="space-y-6">
-      <div>
-        <h2 className="text-2xl font-bold text-slate-900">Manajemen Anggota</h2>
-        <p className="text-sm text-slate-500 mt-1">
-          Kelola daftar peserta komunitas dan atur hak akses (Member, Mentor, atau Admin).
-        </p>
-      </div>
+ const handleResetFilter = () => {
+    setSearch('');
+    setRoleFilter('ALL');
+  };
+
+  const filteredUsers = users.filter((user) => {
+    const matchesSearch =
+      user.name.toLowerCase().includes(search.toLowerCase()) ||
+      user.email.toLowerCase().includes(search.toLowerCase());
+    const matchesRole = roleFilter === 'ALL' || user.role === roleFilter;
+    return matchesSearch && matchesRole;
+  });
 
       {/* Filter & Pencarian */}
       <div className="flex flex-col sm:flex-row gap-3 justify-between">
