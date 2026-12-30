@@ -56,8 +56,29 @@ export default function UsersManagementPage() {
           onChange={(e) => setSearch(e.target.value)}
           className="px-4 py-2 border border-slate-300 rounded-lg text-sm bg-white w-full sm:w-80 focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
+<div className="flex gap-2">
+          <select
+            value={roleFilter}
+            onChange={(e) => setRoleFilter(e.target.value as 'ALL' | UserRole)}
+            className="px-4 py-2 border border-slate-300 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
+            <option value="ALL">Semua Role</option>
+            <option value="MEMBER">Member</option>
+            <option value="MENTOR">Mentor</option>
+            <option value="ADMIN">Admin</option>
+          </select>
 
-      {/* Tabel Daftar Anggota */}
+          {isFiltered && (
+            <button
+              onClick={handleResetFilter}
+              className="px-3 py-2 border border-slate-300 text-slate-600 hover:bg-slate-100 rounded-lg text-sm font-medium transition"
+            >
+              Reset
+            </button>
+          )}
+        </div>
+      </div>
+         {/* Tabel Daftar Anggota */}
       <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-x-auto">
         <table className="w-full text-left border-collapse text-sm">
           <thead>
@@ -70,40 +91,48 @@ export default function UsersManagementPage() {
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-200">
-            {filteredUsers.map((user) => (
-              <tr key={user.id} className="hover:bg-slate-50">
-                <td className="py-3.5 px-6 font-medium text-slate-900">
-                  {user.name}
-                  <span className="block text-xs text-slate-400 font-normal">@{user.username}</span>
-                </td>
-                <td className="py-3.5 px-6 text-slate-600">{user.email}</td>
-                <td className="py-3.5 px-6 text-slate-600">{user.division}</td>
-                <td className="py-3.5 px-6">
-                  <span
-                    className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
-                      user.role === 'ADMIN'
-                        ? 'bg-purple-100 text-purple-700'
-                        : user.role === 'MENTOR'
-                        ? 'bg-emerald-100 text-emerald-700'
-                        : 'bg-slate-100 text-slate-700'
-                    }`}
-                  >
-                    {user.role}
-                  </span>
-                </td>
-                <td className="py-3.5 px-6">
-                  <select
-                    value={user.role}
-                    onChange={(e) => handleRoleChange(user.id, e.target.value as UserRole)}
-                    className="px-3 py-1.5 border border-slate-300 rounded-md text-xs bg-white font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  >
-                    <option value="MEMBER">MEMBER</option>
-                    <option value="MENTOR">MENTOR</option>
-                    <option value="ADMIN">ADMIN</option>
-                  </select>
+            {filteredUsers.length > 0 ? (
+              filteredUsers.map((user) => (
+                <tr key={user.id} className="hover:bg-slate-50">
+                  <td className="py-3.5 px-6 font-medium text-slate-900">
+                    {user.name}
+                    <span className="block text-xs text-slate-400 font-normal">@{user.username}</span>
+                  </td>
+                  <td className="py-3.5 px-6 text-slate-600">{user.email}</td>
+                  <td className="py-3.5 px-6 text-slate-600">{user.division}</td>
+                  <td className="py-3.5 px-6">
+                    <span
+                      className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
+                        user.role === 'ADMIN'
+                          ? 'bg-purple-100 text-purple-700'
+                          : user.role === 'MENTOR'
+                          ? 'bg-emerald-100 text-emerald-700'
+                          : 'bg-slate-100 text-slate-700'
+                      }`}
+                    >
+                      {user.role}
+                    </span>
+                  </td>
+                  <td className="py-3.5 px-6">
+                    <select
+                      value={user.role}
+                      onChange={(e) => handleRoleChange(user.id, user.name, e.target.value as UserRole)}
+                      className="px-3 py-1.5 border border-slate-300 rounded-md text-xs bg-white font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    >
+                      <option value="MEMBER">MEMBER</option>
+                      <option value="MENTOR">MENTOR</option>
+                      <option value="ADMIN">ADMIN</option>
+                    </select>
+                  </td>
+                </tr>
+              ))
+            ) : (
+              <tr>
+                <td colSpan={5} className="py-10 px-6 text-center text-slate-500">
+                  Tidak ada anggota yang cocok dengan pencarian atau filter.
                 </td>
               </tr>
-            ))}
+            )}
           </tbody>
         </table>
       </div>
