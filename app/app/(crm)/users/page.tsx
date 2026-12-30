@@ -30,15 +30,16 @@ export default function UsersManagementPage() {
     return matchesSearch && matchesRole;
   });
 
-      {/* Filter & Pencarian */}
-      <div className="flex flex-col sm:flex-row gap-3 justify-between">
-        <input
-          type="text"
-          placeholder="Cari nama atau email anggota..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="px-4 py-2 border border-slate-300 rounded-lg text-sm bg-white w-full sm:w-80 focus:outline-none focus:ring-2 focus:ring-blue-500"
-        />
+      const isFiltered = search.trim() !== '' || roleFilter !== 'ALL';
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h2 className="text-2xl font-bold text-slate-900">Manajemen Anggota</h2>
+        <p className="text-sm text-slate-500 mt-1">
+          Kelola daftar peserta komunitas dan atur hak akses (Member, Mentor, atau Admin).
+        </p>
+      </div>
 
         <select
           value={roleFilter}
