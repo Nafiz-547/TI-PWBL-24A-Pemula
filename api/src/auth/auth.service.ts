@@ -67,6 +67,36 @@ export class AuthService {
         }
     }
     async login(dto: LoginDto) {
+        const identifier = dto.identifier.trim().toLowerCase();
+        const userRecord = await this.prisma.user.findFirst({
+            where: {
+                OR: [{ email: identifier }, { username: identifier}],
+            },
+        });
+
+        if (!userRecord || !userRecord.password) {
+            throw new UnauthorizedException('Email/Username atau password salah');
+        }
+
+        const isPasswordValid = await bcrypt.compare(
+            dto.password,
+            userRecord.password,
+        );
+        
+        if (!isPasswordValid) {
+            throw new UnauthorizedException('Email/Username atau password salah');
+        }
+
+        const { password: _password, googleId: _googleId, ...user } = userRecord;
+        const accessToken = await this.signToken(user);
+
+        return {
+            message: 'Login berhasil',
+            data: { accessToken, user },
+        };
+    }
+
+    async googleLogin(dto: GoogleLoginDto) {
         
     }
 }
