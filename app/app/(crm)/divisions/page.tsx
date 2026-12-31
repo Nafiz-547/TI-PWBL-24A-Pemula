@@ -164,20 +164,20 @@ export default function DivisionsManagementPage() {
                 <p className="text-sm text-slate-500 mt-2">{div.description}</p>
               </div>
 
-            <div className="pt-4 border-t border-slate-100 space-y-3">
-              <div>
-                <label className="block text-xs text-slate-500 mb-1">Mentor Divisi:</label>
-                <select
-                  value={div.mentorName}
-                  onChange={(e) => handleAssignMentor(div.id, e.target.value)}
-                  className="w-full px-3 py-1.5 border border-slate-300 rounded-md text-xs bg-white font-medium text-slate-700"
-                >
-                  <option value="Belum Ditentukan">Belum Ditentukan</option>
-                  {mentorList.map((m) => (
-                    <option key={m.id} value={m.name}>
-                      {m.name}
-                    </option>
-                  ))}
+           <div className="pt-4 border-t border-slate-100 space-y-3">
+                <div>
+                  <label className="block text-xs text-slate-500 mb-1">Mentor Divisi:</label>
+                  <select
+                    value={div.mentorName}
+                    onChange={(e) => handleAssignMentor(div.id, div.name, e.target.value)}
+                    className="w-full px-3 py-1.5 border border-slate-300 rounded-md text-xs bg-white font-medium text-slate-700"
+                  >
+                    <option value="Belum Ditentukan">Belum Ditentukan</option>
+                    {mentorList.map((m) => (
+                      <option key={m.id} value={m.name}>
+                        {m.name}
+                      </option>
+                    ))}
                   {div.mentorName !== 'Belum Ditentukan' &&
                     !mentorList.some((m) => m.name === div.mentorName) && (
                       <option value={div.mentorName}>{div.mentorName}</option>
