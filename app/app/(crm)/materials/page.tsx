@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import { MOCK_DIVISIONS } from '../_data/mock-crm';
+import React, { useState } from "react";
+import { MOCK_DIVISIONS } from "../_data/mock-crm";
 
 interface CrmMaterial {
   id: string;
@@ -15,36 +15,36 @@ interface CrmMaterial {
 
 const INITIAL_MATERIALS: CrmMaterial[] = [
   {
-    id: 'm1',
-    title: 'Setup REST API dengan NestJS',
-    division: 'Web Development',
-    summary: 'Membuat controller, service, dan koneksi database dasar.',
-    resourceUrl: 'https://docs.nestjs.com',
+    id: "m1",
+    title: "Setup REST API dengan NestJS",
+    division: "Web Development",
+    summary: "Membuat controller, service, dan koneksi database dasar.",
+    resourceUrl: "https://docs.nestjs.com",
     hasAssignment: true,
-    deadline: '2026-12-30',
+    deadline: "2026-12-30",
   },
- {
-    id: 'm2',
-    title: 'Design System Mobile App',
-    division: 'UI/UX Design',
-    summary: 'Menyusun komponen tombol, tipografi, dan palet warna di Figma.',
-    resourceUrl: 'https://figma.com',
+  {
+    id: "m2",
+    title: "Design System Mobile App",
+    division: "UI/UX Design",
+    summary: "Menyusun komponen tombol, tipografi, dan palet warna di Figma.",
+    resourceUrl: "https://figma.com",
     hasAssignment: true,
-    deadline: '2026-12-28',
+    deadline: "2026-12-28",
   },
 ];
 
 export default function MaterialsManagementPage() {
   const [materials, setMaterials] = useState<CrmMaterial[]>(INITIAL_MATERIALS);
-  const [selectedDivision, setSelectedDivision] = useState('ALL');
+  const [selectedDivision, setSelectedDivision] = useState("ALL");
   const [showForm, setShowForm] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  const [title, setTitle] = useState('');
+  const [title, setTitle] = useState("");
   const [division, setDivision] = useState(MOCK_DIVISIONS[0].name);
-  const [summary, setSummary] = useState('');
-  const [resourceUrl, setResourceUrl] = useState('');
-  const [deadline, setDeadline] = useState('');
+  const [summary, setSummary] = useState("");
+  const [resourceUrl, setResourceUrl] = useState("");
+  const [deadline, setDeadline] = useState("");
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -60,22 +60,24 @@ export default function MaterialsManagementPage() {
       title,
       division,
       summary,
-      resourceUrl: resourceUrl || '#',
+      resourceUrl: resourceUrl || "#",
       hasAssignment: Boolean(deadline),
-      deadline: deadline || '-',
+      deadline: deadline || "-",
     };
 
     setMaterials((prev) => [newItem, ...prev]);
     showToast(`Materi "${title}" berhasil dipublikasikan.`);
-    setTitle('');
-    setSummary('');
-    setResourceUrl('');
-    setDeadline('');
+    setTitle("");
+    setSummary("");
+    setResourceUrl("");
+    setDeadline("");
     setShowForm(false);
   };
 
   const handleDelete = (id: string, itemTitle: string) => {
-    const confirmed = window.confirm(`Yakin ingin menghapus materi "${itemTitle}"?`);
+    const confirmed = window.confirm(
+      `Yakin ingin menghapus materi "${itemTitle}"?`,
+    );
     if (!confirmed) return;
 
     setMaterials((prev) => prev.filter((item) => item.id !== id));
@@ -83,7 +85,7 @@ export default function MaterialsManagementPage() {
   };
 
   const filtered = materials.filter(
-    (m) => selectedDivision === 'ALL' || m.division === selectedDivision
+    (m) => selectedDivision === "ALL" || m.division === selectedDivision,
   );
 
   return (
@@ -92,7 +94,8 @@ export default function MaterialsManagementPage() {
         <div>
           <h2 className="text-2xl font-bold text-slate-900">Materi & Tugas</h2>
           <p className="text-sm text-slate-500 mt-1">
-            Unggah modul pembelajaran, tautan referensi, serta tenggat waktu tugas tiap divisi.
+            Unggah modul pembelajaran, tautan referensi, serta tenggat waktu
+            tugas tiap divisi.
           </p>
         </div>
 
@@ -100,7 +103,7 @@ export default function MaterialsManagementPage() {
           onClick={() => setShowForm(!showForm)}
           className="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg transition"
         >
-          {showForm ? 'Tutup Form' : '+ Tambah Materi Baru'}
+          {showForm ? "Tutup Form" : "+ Tambah Materi Baru"}
         </button>
       </div>
 
@@ -111,16 +114,20 @@ export default function MaterialsManagementPage() {
         </div>
       )}
 
-     {/* Form Tambah Materi */}
+      {/* Form Tambah Materi */}
       {showForm && (
         <form
           onSubmit={handleAddMaterial}
           className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4"
         >
-          <h3 className="font-semibold text-slate-900">Form Tambah Materi / Tugas</h3>
+          <h3 className="font-semibold text-slate-900">
+            Form Tambah Materi / Tugas
+          </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1">Judul Materi</label>
+              <label className="block text-xs font-medium text-slate-600 mb-1">
+                Judul Materi
+              </label>
               <input
                 type="text"
                 required
@@ -132,7 +139,9 @@ export default function MaterialsManagementPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1">Divisi</label>
+              <label className="block text-xs font-medium text-slate-600 mb-1">
+                Divisi
+              </label>
               <select
                 value={division}
                 onChange={(e) => setDivision(e.target.value)}
@@ -145,7 +154,6 @@ export default function MaterialsManagementPage() {
                 ))}
               </select>
             </div>
-
             <div>
               <label className="block text-xs font-medium text-slate-600 mb-1">
                 Link Video / Slide Materi
@@ -173,7 +181,9 @@ export default function MaterialsManagementPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-600 mb-1">Ringkasan Materi</label>
+            <label className="block text-xs font-medium text-slate-600 mb-1">
+              Ringkasan Materi
+            </label>
             <textarea
               rows={2}
               placeholder="Tuliskan penjelasan singkat atau instruksi tugas..."
