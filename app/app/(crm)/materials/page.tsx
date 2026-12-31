@@ -181,9 +181,7 @@ export default function MaterialsManagementPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-600 mb-1">
-              Ringkasan Materi
-            </label>
+            <label className="block text-xs font-medium text-slate-600 mb-1">Ringkasan Materi</label>
             <textarea
               rows={2}
               placeholder="Tuliskan penjelasan singkat atau instruksi tugas..."
