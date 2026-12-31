@@ -38,6 +38,7 @@ export default function MaterialsManagementPage() {
   const [materials, setMaterials] = useState<CrmMaterial[]>(INITIAL_MATERIALS);
   const [selectedDivision, setSelectedDivision] = useState('ALL');
   const [showForm, setShowForm] = useState(false);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const [title, setTitle] = useState('');
   const [division, setDivision] = useState(MOCK_DIVISIONS[0].name);
@@ -45,9 +46,11 @@ export default function MaterialsManagementPage() {
   const [resourceUrl, setResourceUrl] = useState('');
   const [deadline, setDeadline] = useState('');
 
-  const handleAddMaterial = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!title.trim()) return;
+  const showToast = (msg: string) => {
+    setToastMessage(msg);
+    setTimeout(() => setToastMessage(null), 3000);
+  };
+
 
     const newItem: CrmMaterial = {
       id: `m-${Date.now()}`,
