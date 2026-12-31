@@ -74,13 +74,13 @@ export default function MaterialsManagementPage() {
     setShowForm(false);
   };
 
-  const handleDelete = (id: string) => {
-    setMaterials((prev) => prev.filter((item) => item.id !== id));
-  };
+  const handleDelete = (id: string, itemTitle: string) => {
+    const confirmed = window.confirm(`Yakin ingin menghapus materi "${itemTitle}"?`);
+    if (!confirmed) return;
 
-  const filtered = materials.filter(
-    (m) => selectedDivision === 'ALL' || m.division === selectedDivision
-  );
+    setMaterials((prev) => prev.filter((item) => item.id !== id));
+    showToast(`Materi "${itemTitle}" telah dihapus.`);
+  };
 
   return (
     <div className="space-y-6">
