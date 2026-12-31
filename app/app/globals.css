@@ -17,6 +17,7 @@
   /* Permukaan turunan Ebony agar Card, Popover, dan Input tetap rapi */
   --card: #1f2937;
   --card-foreground: #f9fafb;
+  --popover: #1f2937;
 }
 
 @theme inline {
