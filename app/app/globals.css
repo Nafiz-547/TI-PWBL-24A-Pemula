@@ -7,6 +7,9 @@
 :root,
 .dark {
   --radius: 0.625rem;
+
+  /* Palet Resmi DevCom (Aturan 60-30-10) */
+  --background: #111827;          /* Ebony — 60% latar utama */
 }
 
 @theme inline {
