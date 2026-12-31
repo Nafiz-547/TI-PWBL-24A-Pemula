@@ -29,6 +29,7 @@
   --accent-foreground: #f9fafb;
 
   --destructive: #ef4444;
+  --destructive-foreground: #f9fafb;
 }
 
 @theme inline {
