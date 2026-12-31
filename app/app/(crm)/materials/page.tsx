@@ -51,6 +51,9 @@ export default function MaterialsManagementPage() {
     setTimeout(() => setToastMessage(null), 3000);
   };
 
+  const handleAddMaterial = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!title.trim()) return;
 
     const newItem: CrmMaterial = {
       id: `m-${Date.now()}`,
@@ -61,7 +64,6 @@ export default function MaterialsManagementPage() {
       hasAssignment: Boolean(deadline),
       deadline: deadline || '-',
     };
-
     setMaterials((prev) => [newItem, ...prev]);
     setTitle('');
     setSummary('');
