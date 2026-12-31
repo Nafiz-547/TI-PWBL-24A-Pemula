@@ -99,7 +99,9 @@ export default function DivisionsManagementPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1">Mentor Penanggung Jawab</label>
+              <label className="block text-xs font-medium text-slate-600 mb-1">
+                Mentor Penanggung Jawab
+              </label>
               <select
                 value={mentorName}
                 onChange={(e) => setMentorName(e.target.value)}
