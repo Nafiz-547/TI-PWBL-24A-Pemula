@@ -49,6 +49,10 @@ export default function DivisionsManagementPage() {
     const confirmed = window.confirm(`Yakin ingin menghapus divisi "${divisionName}"?`);
     if (!confirmed) return;
 
+    setDivisions((prev) => prev.filter((div) => div.id !== divisionId));
+    showToast(`Divisi "${divisionName}" telah dihapus.`);
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
