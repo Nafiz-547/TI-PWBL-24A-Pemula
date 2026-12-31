@@ -55,6 +55,8 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+
+  --color-meadow: #10b981;
 }
 
 @layer base {
