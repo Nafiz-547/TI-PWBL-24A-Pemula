@@ -64,7 +64,9 @@ export default function MaterialsManagementPage() {
       hasAssignment: Boolean(deadline),
       deadline: deadline || '-',
     };
+
     setMaterials((prev) => [newItem, ...prev]);
+    showToast(`Materi "${title}" berhasil dipublikasikan.`);
     setTitle('');
     setSummary('');
     setResourceUrl('');
