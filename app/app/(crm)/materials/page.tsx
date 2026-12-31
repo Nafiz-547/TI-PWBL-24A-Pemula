@@ -234,13 +234,14 @@ export default function MaterialsManagementPage() {
         )}
       </div>
 
-      {/* Daftar Kartu Materi */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {filtered.map((item) => (
-          <div
-            key={item.id}
-            className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-4"
-          >
+     {/* Daftar Kartu Materi */}
+      {filtered.length > 0 ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {filtered.map((item) => (
+            <div
+              key={item.id}
+              className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-4"
+            >
             <div>
               <div className="flex items-center justify-between gap-2 mb-2">
                 <span className="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs font-semibold rounded-full">
