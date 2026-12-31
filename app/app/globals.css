@@ -23,6 +23,9 @@
   --secondary-foreground: #f9fafb;
   --muted: #1f2937;
   --muted-foreground: #9ca3af;
+
+  /* Dipakai untuk hover state item shadcn/ui agar teks tetap terbaca jelas */
+  --accent: #374151;
 }
 
 @theme inline {
