@@ -258,24 +258,29 @@ export default function MaterialsManagementPage() {
               </div>
 
             <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
-              <a
-                href={item.resourceUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="text-sm font-medium text-blue-600 hover:underline"
-              >
-                Buka Tautan Materi →
-              </a>
-              <button
-                onClick={() => handleDelete(item.id)}
-                className="text-xs font-medium text-red-600 hover:underline"
-              >
-                Hapus
-              </button>
+                <a
+                  href={item.resourceUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-sm font-medium text-blue-600 hover:underline"
+                >
+                  Buka Tautan Materi →
+                </a>
+                <button
+                  onClick={() => handleDelete(item.id, item.title)}
+                  className="text-xs font-medium text-red-600 hover:underline"
+                >
+                  Hapus
+                </button>
+              </div>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      ) : (
+        <div className="bg-white rounded-xl border border-slate-200 p-10 text-center text-sm text-slate-500">
+          Belum ada materi untuk divisi ini.
+        </div>
+      )}
     </div>
   );
 }
