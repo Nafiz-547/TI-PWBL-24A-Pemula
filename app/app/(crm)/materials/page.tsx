@@ -223,6 +223,15 @@ export default function MaterialsManagementPage() {
             </option>
           ))}
         </select>
+        
+        {selectedDivision !== 'ALL' && (
+          <button
+            onClick={() => setSelectedDivision('ALL')}
+            className="px-3 py-2 border border-slate-300 text-slate-600 hover:bg-slate-100 rounded-lg text-sm font-medium transition"
+          >
+            Reset
+          </button>
+        )}
       </div>
 
       {/* Daftar Kartu Materi */}
