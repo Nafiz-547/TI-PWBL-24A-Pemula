@@ -79,4 +79,8 @@
   h2 {
     font-family: var(--font-heading), sans-serif;
   }
+
+  h3 {
+    @apply font-semibold;
+  }
 }
