@@ -18,6 +18,10 @@ export default function DivisionsManagementPage() {
     setTimeout(() => setToastMessage(null), 3000);
   };
 
+   const handleAddDivision = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name.trim()) return;
+
     const newDivision: CrmDivision = {
       id: `d-${Date.now()}`,
       name,
