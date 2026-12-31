@@ -6,6 +6,7 @@
 
 :root,
 .dark {
+  --radius: 0.625rem;
 }
 
 @theme inline {
