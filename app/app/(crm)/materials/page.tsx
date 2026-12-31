@@ -82,6 +82,10 @@ export default function MaterialsManagementPage() {
     showToast(`Materi "${itemTitle}" telah dihapus.`);
   };
 
+  const filtered = materials.filter(
+    (m) => selectedDivision === 'ALL' || m.division === selectedDivision
+  );
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
