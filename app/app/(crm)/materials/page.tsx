@@ -23,7 +23,7 @@ const INITIAL_MATERIALS: CrmMaterial[] = [
     hasAssignment: true,
     deadline: '2026-12-30',
   },
-  {
+ {
     id: 'm2',
     title: 'Design System Mobile App',
     division: 'UI/UX Design',
