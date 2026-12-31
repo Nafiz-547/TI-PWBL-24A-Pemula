@@ -9,12 +9,14 @@ export default function DivisionsManagementPage() {
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [mentorName, setMentorName] = useState('Belum Ditentukan');
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const mentorList = MOCK_USERS.filter((u) => u.role === 'MENTOR' || u.role === 'ADMIN');
 
-  const handleAddDivision = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!name.trim()) return;
+  const showToast = (msg: string) => {
+    setToastMessage(msg);
+    setTimeout(() => setToastMessage(null), 3000);
+  };
 
     const newDivision: CrmDivision = {
       id: `d-${Date.now()}`,
