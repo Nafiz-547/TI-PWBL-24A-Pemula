@@ -13,6 +13,9 @@
   --foreground: #f9fafb;          /* Athens Gray — 30% teks (kontras 17.0:1) */
   --primary: #10b981;             /* Mountain Meadow — 10% aksen (bukan #108981) */
   --primary-foreground: #111827;  /* Teks gelap di atas #10B981 (kontras 7.0:1) */
+
+  /* Permukaan turunan Ebony agar Card, Popover, dan Input tetap rapi */
+  --card: #1f2937;
 }
 
 @theme inline {
