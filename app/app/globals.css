@@ -18,6 +18,7 @@
   --card: #1f2937;
   --card-foreground: #f9fafb;
   --popover: #1f2937;
+  --popover-foreground: #f9fafb;
 }
 
 @theme inline {
