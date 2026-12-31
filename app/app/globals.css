@@ -11,6 +11,7 @@
   /* Palet Resmi DevCom (Aturan 60-30-10) */
   --background: #111827;          /* Ebony — 60% latar utama */
   --foreground: #f9fafb;          /* Athens Gray — 30% teks (kontras 17.0:1) */
+  --primary: #10b981;             /* Mountain Meadow — 10% aksen (bukan #108981) */
 }
 
 @theme inline {
