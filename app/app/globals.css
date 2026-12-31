@@ -21,6 +21,7 @@
   --popover-foreground: #f9fafb;
   --secondary: #1f2937;
   --secondary-foreground: #f9fafb;
+  --muted: #1f2937;
 }
 
 @theme inline {
