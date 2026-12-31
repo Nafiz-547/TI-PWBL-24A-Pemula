@@ -45,9 +45,9 @@ export default function DivisionsManagementPage() {
     showToast(`Mentor untuk divisi "${divisionName}" diubah menjadi ${newMentor}.`);
   };
 
-  const handleDelete = (divisionId: string) => {
-    setDivisions((prev) => prev.filter((div) => div.id !== divisionId));
-  };
+  const handleDelete = (divisionId: string, divisionName: string) => {
+    const confirmed = window.confirm(`Yakin ingin menghapus divisi "${divisionName}"?`);
+    if (!confirmed) return;
 
   return (
     <div className="space-y-6">
