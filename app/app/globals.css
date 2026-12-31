@@ -27,6 +27,8 @@
   /* Dipakai untuk hover state item shadcn/ui agar teks tetap terbaca jelas */
   --accent: #374151;
   --accent-foreground: #f9fafb;
+
+  --destructive: #ef4444;
 }
 
 @theme inline {
