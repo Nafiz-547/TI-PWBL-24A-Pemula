@@ -185,16 +185,21 @@ export default function DivisionsManagementPage() {
                   </select>
                 </div>
 
-              <button
-                onClick={() => handleDelete(div.id)}
-                className="text-xs text-red-600 hover:underline font-medium"
-              >
-                Hapus Divisi
-              </button>
+             <button
+                  onClick={() => handleDelete(div.id, div.name)}
+                  className="text-xs text-red-600 hover:underline font-medium"
+                >
+                  Hapus Divisi
+                </button>
+              </div>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      ) : (
+        <div className="bg-white rounded-xl border border-slate-200 p-10 text-center text-sm text-slate-500">
+          Belum ada divisi yang terdaftar. Klik tombol <strong>+ Tambah Divisi Baru</strong> untuk menambahkan.
+        </div>
+      )}
     </div>
   );
 }
