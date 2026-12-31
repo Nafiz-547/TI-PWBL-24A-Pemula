@@ -242,20 +242,20 @@ export default function MaterialsManagementPage() {
               key={item.id}
               className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-4"
             >
-            <div>
-              <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs font-semibold rounded-full">
-                  {item.division}
-                </span>
-                {item.hasAssignment && (
-                  <span className="text-xs font-medium text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full">
-                    Deadline: {item.deadline}
+           <div>
+                <div className="flex items-center justify-between gap-2 mb-2">
+                  <span className="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs font-semibold rounded-full">
+                    {item.division}
                   </span>
-                )}
+                  {item.hasAssignment && (
+                    <span className="text-xs font-medium text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full">
+                      Deadline: {item.deadline}
+                    </span>
+                  )}
+                </div>
+                <h3 className="text-lg font-bold text-slate-900">{item.title}</h3>
+                <p className="text-sm text-slate-500 mt-1">{item.summary}</p>
               </div>
-              <h3 className="text-lg font-bold text-slate-900">{item.title}</h3>
-              <p className="text-sm text-slate-500 mt-1">{item.summary}</p>
-            </div>
 
             <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
               <a
