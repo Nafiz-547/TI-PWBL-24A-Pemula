@@ -209,8 +209,8 @@ export default function MaterialsManagementPage() {
         </form>
       )}
 
-      {/* Filter Divisi */}
-      <div>
+     {/* Filter Divisi */}
+      <div className="flex items-center gap-2">
         <select
           value={selectedDivision}
           onChange={(e) => setSelectedDivision(e.target.value)}
