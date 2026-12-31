@@ -146,22 +146,23 @@ export default function DivisionsManagementPage() {
         </form>
       )}
 
-      {/* Grid Kartu Divisi */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {divisions.map((div) => (
-          <div
-            key={div.id}
-            className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-4"
-          >
-            <div>
-              <div className="flex items-start justify-between gap-2">
-                <h3 className="text-lg font-bold text-slate-900">{div.name}</h3>
-                <span className="px-2.5 py-1 bg-blue-50 text-blue-700 text-xs font-semibold rounded-full whitespace-nowrap">
-                  {div.memberCount} Member
-                </span>
+     {/* Grid Kartu Divisi */}
+      {divisions.length > 0 ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {divisions.map((div) => (
+            <div
+              key={div.id}
+              className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-4"
+            >
+              <div>
+                <div className="flex items-start justify-between gap-2">
+                  <h3 className="text-lg font-bold text-slate-900">{div.name}</h3>
+                  <span className="px-2.5 py-1 bg-blue-50 text-blue-700 text-xs font-semibold rounded-full whitespace-nowrap">
+                    {div.memberCount} Member
+                  </span>
+                </div>
+                <p className="text-sm text-slate-500 mt-2">{div.description}</p>
               </div>
-              <p className="text-sm text-slate-500 mt-2">{div.description}</p>
-            </div>
 
             <div className="pt-4 border-t border-slate-100 space-y-3">
               <div>
