@@ -22,6 +22,7 @@
   --secondary: #1f2937;
   --secondary-foreground: #f9fafb;
   --muted: #1f2937;
+  --muted-foreground: #9ca3af;
 }
 
 @theme inline {
