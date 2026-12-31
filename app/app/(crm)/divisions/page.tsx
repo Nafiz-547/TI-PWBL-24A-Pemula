@@ -31,6 +31,7 @@ export default function DivisionsManagementPage() {
     };
 
     setDivisions((prev) => [newDivision, ...prev]);
+    showToast(`Divisi "${name}" berhasil ditambahkan.`);
     setName('');
     setDescription('');
     setMentorName('Belum Ditentukan');
