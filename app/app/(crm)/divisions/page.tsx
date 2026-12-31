@@ -179,11 +179,11 @@ export default function DivisionsManagementPage() {
                       </option>
                     ))}
                   {div.mentorName !== 'Belum Ditentukan' &&
-                    !mentorList.some((m) => m.name === div.mentorName) && (
-                      <option value={div.mentorName}>{div.mentorName}</option>
-                    )}
-                </select>
-              </div>
+                      !mentorList.some((m) => m.name === div.mentorName) && (
+                        <option value={div.mentorName}>{div.mentorName}</option>
+                      )}
+                  </select>
+                </div>
 
               <button
                 onClick={() => handleDelete(div.id)}
