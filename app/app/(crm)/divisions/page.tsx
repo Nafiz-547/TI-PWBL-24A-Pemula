@@ -38,10 +38,11 @@ export default function DivisionsManagementPage() {
     setShowForm(false);
   };
 
-  const handleAssignMentor = (divisionId: string, newMentor: string) => {
+ const handleAssignMentor = (divisionId: string, divisionName: string, newMentor: string) => {
     setDivisions((prev) =>
       prev.map((div) => (div.id === divisionId ? { ...div, mentorName: newMentor } : div))
     );
+    showToast(`Mentor untuk divisi "${divisionName}" diubah menjadi ${newMentor}.`);
   };
 
   const handleDelete = (divisionId: string) => {
