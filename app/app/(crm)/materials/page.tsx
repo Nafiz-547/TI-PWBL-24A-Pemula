@@ -104,6 +104,13 @@ export default function MaterialsManagementPage() {
         </button>
       </div>
 
+      {/* Notifikasi Feedback */}
+      {toastMessage && (
+        <div className="px-4 py-3 bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm font-medium rounded-lg">
+          {toastMessage}
+        </div>
+      )}
+
       {/* Form Tambah Materi */}
       {showForm && (
         <form
