@@ -18,6 +18,12 @@ export default function SubmissionsReviewPage() {
     studentName: string,
     newStatus: 'VALID' | 'REVISION'
   ) => {
+    setSubmissions((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, status: newStatus } : item))
+    );
+    const label = newStatus === 'VALID' ? 'Valid / Diterima' : 'Perlu Revisi';
+    showToast(`Status tugas ${studentName} diubah menjadi ${label}.`);
+  };
 
   const filtered = submissions.filter(
     (s) => statusFilter === 'ALL' || s.status === statusFilter
