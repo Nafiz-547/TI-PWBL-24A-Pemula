@@ -39,6 +39,19 @@ export default function CrmLayout({ children }: { children: React.ReactNode }) {
         href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wght@400;500;600;700&display=swap"
       />
 
+      {/* Sidebar */}
+      <aside className="w-64 bg-[#0B101B] border-r border-slate-800 text-[#F9FAFB] flex flex-col justify-between p-5">
+        <div>
+          <div className="mb-8">
+            <h1
+              className="text-xl font-bold tracking-tight text-[#F9FAFB]"
+              style={{ fontFamily: 'var(--font-crm-heading)' }}
+            >
+              DevCom Portal
+            </h1>
+            <p className="text-xs text-slate-400 mt-1">CRM &amp; Mentor Management</p>
+          </div>
+
           <nav className="space-y-1.5">
             {visibleMenus.map((item) => {
               const isActive = pathname === item.href;
