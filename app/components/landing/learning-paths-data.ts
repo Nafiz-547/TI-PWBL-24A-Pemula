@@ -49,4 +49,14 @@ export const learningPaths: LearningPath[] = [
     borderAccent: "border-b-amber-400/80 border-r-amber-400/80",
     tilt: "lg:rotate-1 lg:hover:rotate-0",
   },
+  {
+    code: "05",
+    title: "Product Management",
+    description:
+      "Memahami siklus hidup produk, analisis pasar, penyusunan roadmap, serta kolaborasi tim dengan metode Agile.",
+    tags: ["Agile", "Roadmapping", "Market analysis"],
+    pillColor: "bg-sky-500 text-white",
+    borderAccent: "border-b-sky-500/80 border-r-sky-500/80",
+    tilt: "lg:rotate-0",
+  },
 ];
