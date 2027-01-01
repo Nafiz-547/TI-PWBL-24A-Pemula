@@ -103,15 +103,18 @@ export default function CrmLayout({ children }: { children: React.ReactNode }) {
       </aside>
 
       {/* Konten Utama */}
-      <div className="flex-1 flex flex-col">
-        <header className="h-16 bg-white border-b border-slate-200 px-8 flex items-center justify-between">
-          <span className="text-sm font-medium text-slate-600">
-            Mode Akses: <strong className="text-slate-900">{activeRole}</strong>
+      <div className="flex-1 flex flex-col min-w-0">
+        <header className="h-16 bg-[#111827]/95 border-b border-slate-800 px-8 flex items-center justify-between">
+          <span className="text-sm font-medium text-slate-300">
+            Mode Akses:{' '}
+            <strong className="text-[#10B981] font-semibold">{activeRole}</strong>
           </span>
-          <div className="text-sm text-slate-500">Halo, Pengurus DevCom</div>
+          <div className="text-sm text-slate-400">Halo, Pengurus DevCom</div>
         </header>
 
-        <main className="p-8 flex-1">{children}</main>
+        <main className="p-8 flex-1 [&_.crm-heading]:font-[family-name:var(--font-crm-heading)]">
+          {children}
+        </main>
       </div>
     </div>
   );
