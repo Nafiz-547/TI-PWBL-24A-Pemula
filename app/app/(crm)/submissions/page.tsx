@@ -54,6 +54,15 @@ export default function SubmissionsReviewPage() {
           </select>
       </div>
 
+      {statusFilter !== 'ALL' && (
+            <button
+              onClick={() => setStatusFilter('ALL')}
+              className="px-3 py-2 border border-slate-300 text-slate-600 hover:bg-slate-100 rounded-lg text-sm font-medium transition"
+            >
+              Reset
+            </button>
+          )}
+
       {/* Tabel Pengumpulan Tugas */}
       <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-x-auto">
         <table className="w-full text-left border-collapse text-sm">
