@@ -29,4 +29,14 @@ export const learningPaths: LearningPath[] = [
     borderAccent: "border-b-primary/80 border-r-primary/80",
     tilt: "lg:rotate-0",
   },
+  {
+    code: "03",
+    title: "Web Development",
+    description:
+      "Mempelajari pengembangan frontend dan backend modern untuk membangun aplikasi web kolaboratif dari nol.",
+    tags: ["React / Next.js", "NestJS", "TypeScript"],
+    pillColor: "bg-sky-500 text-white",
+    borderAccent: "border-b-sky-500/80 border-r-sky-500/80",
+    tilt: "lg:rotate-1 lg:hover:rotate-0",
+  },
 ];
