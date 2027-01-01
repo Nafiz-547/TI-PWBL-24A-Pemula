@@ -7,6 +7,16 @@ export function LearningPathsSection() {
       id="learning-paths"
       className="relative scroll-mt-24 overflow-hidden border-t border-border/50 px-4 py-20 sm:py-28"
     >
+      {/* Efek cahaya lembut di latar */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-24 top-12 h-72 w-72 rounded-full bg-rose-500/10 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 bottom-12 h-72 w-72 rounded-full bg-amber-400/10 blur-3xl"
+      />
+
       <div className="relative z-10 mx-auto max-w-5xl">
         {/* Header Bagian */}
         <div className="grid items-end gap-6 lg:grid-cols-12">
