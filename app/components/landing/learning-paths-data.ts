@@ -59,4 +59,14 @@ export const learningPaths: LearningPath[] = [
     borderAccent: "border-b-sky-500/80 border-r-sky-500/80",
     tilt: "lg:rotate-0",
   },
+  {
+    code: "06",
+    title: "Cyber Security",
+    description:
+      "Berlatih teknik Red Team dan Blue Team mulai dari simulasi serangan, pemantauan keamanan, hingga respons insiden.",
+    tags: ["Red Team", "Blue Team", "CTFs"],
+    pillColor: "bg-rose-500 text-white",
+    borderAccent: "border-b-rose-500/80 border-r-rose-500/80",
+    tilt: "lg:-rotate-1 lg:hover:rotate-0",
+  },
 ];
