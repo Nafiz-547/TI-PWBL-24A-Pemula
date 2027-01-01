@@ -132,12 +132,12 @@ export default function SubmissionsReviewPage() {
                         : 'Menunggu Review'}
                     </span>
                   </td>
-                <td className="py-3.5 px-6">
-                  <div className="flex gap-2">
-                    <button
-                      onClick={() => handleUpdateStatus(item.id, "VALID")}
-                      className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium rounded-md transition"
-                    >
+               <td className="py-3.5 px-6">
+                    <div className="flex gap-2">
+                      <button
+                        onClick={() => handleUpdateStatus(item.id, item.studentName, 'VALID')}
+                        className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium rounded-md transition"
+                      >
                       Terima
                     </button>
                     <button
