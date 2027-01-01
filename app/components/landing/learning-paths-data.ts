@@ -19,4 +19,14 @@ export const learningPaths: LearningPath[] = [
     borderAccent: "border-b-rose-500/80 border-r-rose-500/80",
     tilt: "lg:-rotate-1 lg:hover:rotate-0",
   },
+  {
+    code: "02",
+    title: "Android Development",
+    description:
+      "Mengembangkan aplikasi mobile menggunakan Flutter, menghubungkannya dengan backend, hingga siap dirilis.",
+    tags: ["Flutter", "Firebase", "Dart"],
+    pillColor: "bg-primary text-primary-foreground",
+    borderAccent: "border-b-primary/80 border-r-primary/80",
+    tilt: "lg:rotate-0",
+  },
 ];
