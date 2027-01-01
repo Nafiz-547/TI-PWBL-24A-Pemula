@@ -6,11 +6,11 @@ import { CrmSubmission, MOCK_SUBMISSIONS } from '../_data/mock-crm';
 export default function SubmissionsReviewPage() {
   const [submissions, setSubmissions] = useState<CrmSubmission[]>(MOCK_SUBMISSIONS);
   const [statusFilter, setStatusFilter] = useState<'ALL' | 'PENDING' | 'VALID' | 'REVISION'>('ALL');
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  const handleUpdateStatus = (id: string, newStatus: 'VALID' | 'REVISION') => {
-    setSubmissions((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, status: newStatus } : item))
-    );
+  const showToast = (msg: string) => {
+    setToastMessage(msg);
+    setTimeout(() => setToastMessage(null), 3000);
   };
 
   const filtered = submissions.filter(
