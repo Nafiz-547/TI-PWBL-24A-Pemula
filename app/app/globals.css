@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wght@400;500;600;700&display=swap");
 
 :root {
   --background: #ffffff;
@@ -23,4 +24,9 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Khusus area CRM / Admin Portal */
+.crm-theme .crm-heading {
+  font-family: var(--font-crm-heading, "Special Gothic Expanded One", sans-serif);
 }
