@@ -39,4 +39,14 @@ export const learningPaths: LearningPath[] = [
     borderAccent: "border-b-sky-500/80 border-r-sky-500/80",
     tilt: "lg:rotate-1 lg:hover:rotate-0",
   },
+  {
+    code: "04",
+    title: "UI/UX Design",
+    description:
+      "Menerapkan design thinking, riset pengguna, pembuatan wireframe, dan prototipe antarmuka produk digital.",
+    tags: ["Figma", "User research", "Prototyping"],
+    pillColor: "bg-amber-400 text-zinc-950",
+    borderAccent: "border-b-amber-400/80 border-r-amber-400/80",
+    tilt: "lg:rotate-1 lg:hover:rotate-0",
+  },
 ];
