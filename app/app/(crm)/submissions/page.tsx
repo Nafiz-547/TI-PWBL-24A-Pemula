@@ -102,18 +102,16 @@ export default function SubmissionsReviewPage() {
                     <div className="text-xs text-slate-500">{item.division}</div>
                   </td>
                 <td className="py-3.5 px-6">
-                  <div className="text-slate-900">{item.materialTitle}</div>
-                  <div className="text-xs text-slate-400">
-                    Dikirim: {item.submittedAt}
-                  </div>
-                </td>
-                <td className="py-3.5 px-6">
-                  <a
-                    href={item.repoUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-blue-600 hover:underline font-medium"
-                  >
+                    <div className="text-slate-900">{item.materialTitle}</div>
+                    <div className="text-xs text-slate-400">Dikirim: {item.submittedAt}</div>
+                  </td>
+                  <td className="py-3.5 px-6">
+                    <a
+                      href={item.repoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-blue-600 hover:underline font-medium"
+                    >
                     Lihat Tautan ↗
                   </a>
                 </td>
