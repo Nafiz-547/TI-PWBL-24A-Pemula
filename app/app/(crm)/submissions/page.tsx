@@ -13,6 +13,12 @@ export default function SubmissionsReviewPage() {
     setTimeout(() => setToastMessage(null), 3000);
   };
 
+  const handleUpdateStatus = (
+    id: string,
+    studentName: string,
+    newStatus: 'VALID' | 'REVISION'
+  ) => {
+
   const filtered = submissions.filter(
     (s) => statusFilter === 'ALL' || s.status === statusFilter
   );
