@@ -16,7 +16,7 @@ export default function CrmLayout({ children }: { children: React.ReactNode }) {
     { name: 'Review Tugas Peserta', href: '/submissions', roles: ['ADMIN', 'MENTOR'] },
   ];
 
- const visibleMenus = menus.filter((menu) => menu.roles.includes(activeRole));
+  const visibleMenus = menus.filter((menu) => menu.roles.includes(activeRole));
 
   return (
     <div
@@ -33,18 +33,12 @@ export default function CrmLayout({ children }: { children: React.ReactNode }) {
         } as React.CSSProperties
       }
     >
-      {/* Load Special Gothic Expanded One & Special Gothic */}
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wght@400;500;600;700&display=swap"
-      />
-
       {/* Sidebar */}
       <aside className="w-64 bg-[#0B101B] border-r border-slate-800 text-[#F9FAFB] flex flex-col justify-between p-5">
         <div>
           <div className="mb-8">
             <h1
-              className="text-xl font-bold tracking-tight text-[#F9FAFB]"
+              className="crm-heading text-xl font-bold tracking-tight text-[#F9FAFB]"
               style={{ fontFamily: 'var(--font-crm-heading)' }}
             >
               DevCom Portal
@@ -85,7 +79,7 @@ export default function CrmLayout({ children }: { children: React.ReactNode }) {
                   : 'text-slate-300 hover:text-[#F9FAFB]'
               }`}
             >
-             Admin
+              Admin
             </button>
             <button
               type="button"
@@ -112,9 +106,7 @@ export default function CrmLayout({ children }: { children: React.ReactNode }) {
           <div className="text-sm text-slate-400">Halo, Pengurus DevCom</div>
         </header>
 
-        <main className="p-8 flex-1 [&_.crm-heading]:font-[family-name:var(--font-crm-heading)]">
-          {children}
-        </main>
+        <main className="p-8 flex-1">{children}</main>
       </div>
     </div>
   );
