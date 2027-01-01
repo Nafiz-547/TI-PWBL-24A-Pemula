@@ -94,14 +94,13 @@ export default function SubmissionsReviewPage() {
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-200">
-            {filtered.map((item) => (
-              <tr key={item.id} className="hover:bg-slate-50">
-                <td className="py-3.5 px-6">
-                  <div className="font-medium text-slate-900">
-                    {item.studentName}
-                  </div>
-                  <div className="text-xs text-slate-500">{item.division}</div>
-                </td>
+            {filtered.length > 0 ? (
+              filtered.map((item) => (
+                <tr key={item.id} className="hover:bg-slate-50">
+                  <td className="py-3.5 px-6">
+                    <div className="font-medium text-slate-900">{item.studentName}</div>
+                    <div className="text-xs text-slate-500">{item.division}</div>
+                  </td>
                 <td className="py-3.5 px-6">
                   <div className="text-slate-900">{item.materialTitle}</div>
                   <div className="text-xs text-slate-400">
