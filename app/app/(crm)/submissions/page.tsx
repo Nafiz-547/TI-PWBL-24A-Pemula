@@ -139,11 +139,11 @@ export default function SubmissionsReviewPage() {
                         className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium rounded-md transition"
                       >
                       Terima
-                    </button>
-                    <button
-                      onClick={() => handleUpdateStatus(item.id, "REVISION")}
-                      className="px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white text-xs font-medium rounded-md transition"
-                    >
+                      </button>
+                      <button
+                        onClick={() => handleUpdateStatus(item.id, item.studentName, 'REVISION')}
+                        className="px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white text-xs font-medium rounded-md transition"
+                      >
                       Revisi
                     </button>
                   </div>
