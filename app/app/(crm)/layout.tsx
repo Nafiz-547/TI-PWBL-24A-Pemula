@@ -85,12 +85,15 @@ export default function CrmLayout({ children }: { children: React.ReactNode }) {
                   : 'text-slate-300 hover:text-[#F9FAFB]'
               }`}
             >
-              Admin
+             Admin
             </button>
             <button
+              type="button"
               onClick={() => setActiveRole('MENTOR')}
-              className={`text-xs py-1.5 rounded font-medium ${
-                activeRole === 'MENTOR' ? 'bg-emerald-600 text-white' : 'text-slate-400'
+              className={`text-xs py-1.5 rounded font-semibold transition ${
+                activeRole === 'MENTOR'
+                  ? 'bg-[#10B981] text-[#111827]'
+                  : 'text-slate-300 hover:text-[#F9FAFB]'
               }`}
             >
               Mentor
