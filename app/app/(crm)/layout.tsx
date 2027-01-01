@@ -75,11 +75,14 @@ export default function CrmLayout({ children }: { children: React.ReactNode }) {
         {/* Simulasi Switch Role (Sementara untuk Testing UI) */}
         <div className="pt-4 border-t border-slate-800">
           <p className="text-xs text-slate-400 mb-2">Simulasi Tampilan Role:</p>
-          <div className="grid grid-cols-2 gap-1.5 bg-slate-800 p-1 rounded-lg">
+          <div className="grid grid-cols-2 gap-1.5 bg-[#1F2937] p-1 rounded-lg">
             <button
+              type="button"
               onClick={() => setActiveRole('ADMIN')}
-              className={`text-xs py-1.5 rounded font-medium ${
-                activeRole === 'ADMIN' ? 'bg-blue-600 text-white' : 'text-slate-400'
+              className={`text-xs py-1.5 rounded font-semibold transition ${
+                activeRole === 'ADMIN'
+                  ? 'bg-[#10B981] text-[#111827]'
+                  : 'text-slate-300 hover:text-[#F9FAFB]'
               }`}
             >
               Admin
