@@ -167,7 +167,7 @@ export default function MaterialsManagementPage() {
               />
             </div>
 
-           <div>
+            <div>
               <label className="block text-xs font-medium text-slate-600 mb-1">
                 Deadline Tugas (Opsional)
               </label>
@@ -181,7 +181,9 @@ export default function MaterialsManagementPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-600 mb-1">Ringkasan Materi</label>
+            <label className="block text-xs font-medium text-slate-600 mb-1">
+              Ringkasan Materi
+            </label>
             <textarea
               rows={2}
               placeholder="Tuliskan penjelasan singkat atau instruksi tugas..."
@@ -209,7 +211,7 @@ export default function MaterialsManagementPage() {
         </form>
       )}
 
-     {/* Filter Divisi */}
+      {/* Filter Divisi */}
       <div className="flex items-center gap-2">
         <select
           value={selectedDivision}
@@ -223,10 +225,10 @@ export default function MaterialsManagementPage() {
             </option>
           ))}
         </select>
-        
-        {selectedDivision !== 'ALL' && (
+
+        {selectedDivision !== "ALL" && (
           <button
-            onClick={() => setSelectedDivision('ALL')}
+            onClick={() => setSelectedDivision("ALL")}
             className="px-3 py-2 border border-slate-300 text-slate-600 hover:bg-slate-100 rounded-lg text-sm font-medium transition"
           >
             Reset
@@ -234,7 +236,7 @@ export default function MaterialsManagementPage() {
         )}
       </div>
 
-     {/* Daftar Kartu Materi */}
+      {/* Daftar Kartu Materi */}
       {filtered.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {filtered.map((item) => (
@@ -242,7 +244,7 @@ export default function MaterialsManagementPage() {
               key={item.id}
               className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-4"
             >
-           <div>
+              <div>
                 <div className="flex items-center justify-between gap-2 mb-2">
                   <span className="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs font-semibold rounded-full">
                     {item.division}
@@ -253,11 +255,13 @@ export default function MaterialsManagementPage() {
                     </span>
                   )}
                 </div>
-                <h3 className="text-lg font-bold text-slate-900">{item.title}</h3>
+                <h3 className="text-lg font-bold text-slate-900">
+                  {item.title}
+                </h3>
                 <p className="text-sm text-slate-500 mt-1">{item.summary}</p>
               </div>
 
-            <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+              <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
                 <a
                   href={item.resourceUrl}
                   target="_blank"
