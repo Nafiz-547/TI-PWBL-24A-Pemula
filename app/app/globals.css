@@ -4,17 +4,42 @@
 
 @custom-variant dark (&:is(.dark *));
 
-:root,
+:root {
+  --radius: 0.625rem;
+
+  /* Palet Cerah Pastel (mengikuti referensi) */
+  --background: #fafafa;
+  --foreground: #1f2937;
+  --primary: #ea4335;
+  --primary-foreground: #ffffff;
+
+  --card: #ffffff;
+  --card-foreground: #1f2937;
+  --popover: #ffffff;
+  --popover-foreground: #1f2937;
+  --secondary: #f3f4f6;
+  --secondary-foreground: #1f2937;
+  --muted: #f3f4f6;
+  --muted-foreground: #4b5563;
+
+  --accent: #f3f4f6;
+  --accent-foreground: #1f2937;
+
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #e5e7eb;
+  --input: #e5e7eb;
+  --ring: #ea4335;
+}
+
 .dark {
   --radius: 0.625rem;
 
-  /* Palet Resmi DevCom (Aturan 60-30-10) */
-  --background: #111827;          /* Ebony — 60% latar utama */
-  --foreground: #f9fafb;          /* Athens Gray — 30% teks (kontras 17.0:1) */
-  --primary: #10b981;             /* Mountain Meadow — 10% aksen (bukan #108981) */
-  --primary-foreground: #111827;  /* Teks gelap di atas #10B981 (kontras 7.0:1) */
+  --background: #111827;
+  --foreground: #f9fafb;
+  --primary: #10b981;
+  --primary-foreground: #111827;
 
-  /* Permukaan turunan Ebony agar Card, Popover, dan Input tetap rapi */
   --card: #1f2937;
   --card-foreground: #f9fafb;
   --popover: #1f2937;
@@ -24,7 +49,6 @@
   --muted: #1f2937;
   --muted-foreground: #9ca3af;
 
-  /* Dipakai untuk hover state item shadcn/ui agar teks tetap terbaca jelas */
   --accent: #374151;
   --accent-foreground: #f9fafb;
 
@@ -67,6 +91,10 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   * {
     @apply border-border outline-ring/50;
   }
