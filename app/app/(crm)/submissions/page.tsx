@@ -39,11 +39,12 @@ export default function SubmissionsReviewPage() {
           </p>
         </div>
 
-        <select
-          value={statusFilter}
-          onChange={(e) => setStatusFilter(e.target.value as 'ALL' | 'PENDING' | 'VALID' | 'REVISION')}
-          className="px-4 py-2 border border-slate-300 rounded-lg text-sm bg-white"
-        >
+       <div className="flex gap-2">
+          <select
+            value={statusFilter}
+            onChange={(e) =>
+              setStatusFilter(e.target.value as 'ALL' | 'PENDING' | 'VALID' | 'REVISION')
+            }
           <option value="ALL">Semua Status</option>
           <option value="PENDING">Menunggu Review</option>
           <option value="VALID">Valid / Diterima</option>
