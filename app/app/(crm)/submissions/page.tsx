@@ -125,13 +125,13 @@ export default function SubmissionsReviewPage() {
                           : 'bg-amber-100 text-amber-700'
                       }`}
                     >
-                    {item.status === "VALID"
-                      ? "Valid"
-                      : item.status === "REVISION"
-                        ? "Perlu Revisi"
-                        : "Menunggu Review"}
-                  </span>
-                </td>
+                   {item.status === 'VALID'
+                        ? 'Valid'
+                        : item.status === 'REVISION'
+                        ? 'Perlu Revisi'
+                        : 'Menunggu Review'}
+                    </span>
+                  </td>
                 <td className="py-3.5 px-6">
                   <div className="flex gap-2">
                     <button
