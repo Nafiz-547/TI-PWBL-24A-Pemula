@@ -45,11 +45,13 @@ export default function SubmissionsReviewPage() {
             onChange={(e) =>
               setStatusFilter(e.target.value as 'ALL' | 'PENDING' | 'VALID' | 'REVISION')
             }
-          <option value="ALL">Semua Status</option>
-          <option value="PENDING">Menunggu Review</option>
-          <option value="VALID">Valid / Diterima</option>
-          <option value="REVISION">Perlu Revisi</option>
-        </select>
+          className="px-4 py-2 border border-slate-300 rounded-lg text-sm bg-white"
+          >
+            <option value="ALL">Semua Status</option>
+            <option value="PENDING">Menunggu Review</option>
+            <option value="VALID">Valid / Diterima</option>
+            <option value="REVISION">Perlu Revisi</option>
+          </select>
       </div>
 
       {/* Tabel Pengumpulan Tugas */}
