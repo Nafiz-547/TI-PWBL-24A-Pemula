@@ -33,6 +33,11 @@ export default function CrmLayout({ children }: { children: React.ReactNode }) {
         } as React.CSSProperties
       }
     >
+      {/* Load Special Gothic Expanded One & Special Gothic */}
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wght@400;500;600;700&display=swap"
+      />
 
           <nav className="space-y-1.5">
             {visibleMenus.map((item) => {
