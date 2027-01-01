@@ -61,8 +61,8 @@ export default function CrmLayout({ children }: { children: React.ReactNode }) {
                   href={item.href}
                   className={`block px-3.5 py-2.5 rounded-lg text-sm font-medium transition ${
                     isActive
-                      ? 'bg-blue-600 text-white'
-                      : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                      ? 'bg-[#10B981] text-[#111827] font-semibold'
+                      : 'text-slate-300 hover:bg-[#1F2937] hover:text-[#F9FAFB]'
                   }`}
                 >
                   {item.name}
