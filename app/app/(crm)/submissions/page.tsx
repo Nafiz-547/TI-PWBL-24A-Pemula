@@ -112,19 +112,19 @@ export default function SubmissionsReviewPage() {
                       rel="noreferrer"
                       className="text-blue-600 hover:underline font-medium"
                     >
-                    Lihat Tautan ↗
-                  </a>
-                </td>
-                <td className="py-3.5 px-6">
-                  <span
-                    className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
-                      item.status === "VALID"
-                        ? "bg-emerald-100 text-emerald-700"
-                        : item.status === "REVISION"
-                          ? "bg-red-100 text-red-700"
-                          : "bg-amber-100 text-amber-700"
-                    }`}
-                  >
+                   Lihat Tautan ↗
+                    </a>
+                  </td>
+                  <td className="py-3.5 px-6">
+                    <span
+                      className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
+                        item.status === 'VALID'
+                          ? 'bg-emerald-100 text-emerald-700'
+                          : item.status === 'REVISION'
+                          ? 'bg-red-100 text-red-700'
+                          : 'bg-amber-100 text-amber-700'
+                      }`}
+                    >
                     {item.status === "VALID"
                       ? "Valid"
                       : item.status === "REVISION"
