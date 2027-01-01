@@ -52,9 +52,8 @@ export default function SubmissionsReviewPage() {
             <option value="VALID">Valid / Diterima</option>
             <option value="REVISION">Perlu Revisi</option>
           </select>
-      </div>
-
-      {statusFilter !== 'ALL' && (
+          
+          {statusFilter !== 'ALL' && (
             <button
               onClick={() => setStatusFilter('ALL')}
               className="px-3 py-2 border border-slate-300 text-slate-600 hover:bg-slate-100 rounded-lg text-sm font-medium transition"
@@ -62,6 +61,10 @@ export default function SubmissionsReviewPage() {
               Reset
             </button>
           )}
+        </div>
+      </div>
+
+      
 
       {/* Tabel Pengumpulan Tugas */}
       <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-x-auto">
