@@ -145,11 +145,18 @@ export default function SubmissionsReviewPage() {
                         className="px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white text-xs font-medium rounded-md transition"
                       >
                       Revisi
-                    </button>
-                  </div>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))
+            ) : (
+              <tr>
+                <td colSpan={5} className="py-10 px-6 text-center text-slate-500">
+                  Belum ada tugas peserta pada status ini.
                 </td>
               </tr>
-            ))}
+            )}
           </tbody>
         </table>
       </div>
