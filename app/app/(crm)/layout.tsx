@@ -16,17 +16,23 @@ export default function CrmLayout({ children }: { children: React.ReactNode }) {
     { name: 'Review Tugas Peserta', href: '/submissions', roles: ['ADMIN', 'MENTOR'] },
   ];
 
-  const visibleMenus = menus.filter((menu) => menu.roles.includes(activeRole));
+ const visibleMenus = menus.filter((menu) => menu.roles.includes(activeRole));
 
   return (
-    <div className="min-h-screen flex bg-slate-50 text-slate-900">
-      {/* Sidebar */}
-      <aside className="w-64 bg-slate-900 text-white flex flex-col justify-between p-5">
-        <div>
-          <div className="mb-8">
-            <h1 className="text-xl font-bold tracking-tight">DevCom Portal</h1>
-            <p className="text-xs text-slate-400 mt-1">CRM & Mentor Management</p>
-          </div>
+    <div
+      className="crm-theme min-h-screen flex bg-[#111827] text-[#F9FAFB]"
+      style={
+        {
+          '--font-crm-heading': '"Special Gothic Expanded One", sans-serif',
+          '--font-crm-body': '"Special Gothic", sans-serif',
+          '--color-background': '#111827',
+          '--color-surface': '#1F2937',
+          '--color-text': '#F9FAFB',
+          '--color-accent': '#10B981',
+          fontFamily: 'var(--font-crm-body)',
+        } as React.CSSProperties
+      }
+    >
 
           <nav className="space-y-1.5">
             {visibleMenus.map((item) => {
